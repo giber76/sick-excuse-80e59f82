@@ -36,6 +36,12 @@ if (excuse.trim().length === 0) {
 if (/[\r\n]/.test(excuse)) {
   throw new Error('excuse must be exactly one line, with no line breaks');
 }
+// The submitted line is 148 characters with no padding: leading or
+// trailing spaces would waste the gate and look sloppy to the judge,
+// so reject them instead of silently trimming the joke.
+if (excuse !== excuse.trim()) {
+  throw new Error('excuse must not have leading or trailing whitespace');
+}
 
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, 'entry.txt'), excuse);
